@@ -36,7 +36,7 @@ export function AppAccessSection() {
   return (
     <section
       id="download"
-      className="bg-[#F6F6F4] text-[#111110] py-16 sm:py-24 border-b border-black/[0.06]"
+      className="bg-[#F6F9E6] text-[#111110] py-16 sm:py-24 border-b border-black/[0.08]"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
         <MotionCardEntrance direction="up">

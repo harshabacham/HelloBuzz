@@ -1,23 +1,17 @@
 export const GOOGLE_PLAY_URL =
   'https://play.google.com/store/apps/details?id=com.hellobuzz.in';
 
-interface StoreBadgesProps {
-  variant?: 'default' | 'onDark';
-  showIosNote?: boolean;
-  className?: string;
-}
-
 export function StoreBadges({
   variant = 'default',
   showIosNote = false,
   className = '',
-}: StoreBadgesProps) {
+}) {
   const buttonStyle =
     variant === 'onDark'
-      ? 'bg-[#1F1F1D] hover:bg-[#2A2A27] border border-white/20 hover:border-[#E3FF42]/60'
-      : 'bg-[#111110] hover:bg-[#262624] border border-black/15';
+      ? 'bg-[#1C1C1A] hover:bg-[#262623] border border-white/20 hover:border-[#E3FF42]/70'
+      : 'bg-[#111110] hover:bg-[#1F1F1D] border border-[#111110] hover:ring-2 hover:ring-[#E3FF42]';
 
-  const noteStyle = variant === 'onDark' ? 'text-neutral-400' : 'text-[#5C5B56]';
+  const noteStyle = variant === 'onDark' ? 'text-neutral-300' : 'text-[#4A4B44]';
 
   return (
     <div className={`flex flex-wrap items-center justify-center gap-3.5 ${className}`}>

@@ -10,8 +10,10 @@ export function SafetyAndAccountSection() {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <SectionHeaderReveal className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#4D5D00] mb-3">
-              <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#111110] mb-3">
+              <span className="w-5 h-5 rounded-md bg-[#E3FF42] text-[#111110] flex items-center justify-center">
+                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
               <span>Safety &amp; Account Control</span>
             </div>
 
@@ -19,7 +21,7 @@ export function SafetyAndAccountSection() {
               Real-world trust and clean account exit.
             </h2>
 
-            <p className="text-base leading-[1.6] text-[#5C5B56] mb-6">
+            <p className="text-base leading-[1.6] text-[#4A4B44] mb-6">
               HELLO Buzz Technologies Pvt. Ltd. maintains strict community safety standards and
               transparent data removal paths across{' '}
               <span className="font-mono text-xs sm:text-sm text-[#111110]">com.hellobuzz.in</span>
@@ -28,9 +30,9 @@ export function SafetyAndAccountSection() {
 
             <a
               href="mailto:childsafety@hellobuzz.in?subject=Account%20deletion%20request"
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 text-sm font-semibold text-[#111110] bg-[#F6F6F4] hover:bg-[#E3FF42] border border-black/12 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 text-sm font-bold text-[#111110] bg-[#E3FF42] hover:bg-[#111110] hover:text-[#E3FF42] border border-[#111110]/15 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0"
             >
-              <Mail className="w-4 h-4 text-[#111110]" aria-hidden="true" />
+              <Mail className="w-4 h-4" aria-hidden="true" />
               <span>childsafety@hellobuzz.in</span>
             </a>
           </SectionHeaderReveal>
@@ -38,18 +40,18 @@ export function SafetyAndAccountSection() {
           <MotionCardEntrance
             direction="right"
             delay={0.08}
-            className="lg:col-span-7 bg-[#F6F6F4] border border-black/[0.08] rounded-3xl p-6 sm:p-8 divide-y divide-black/[0.08]"
+            className="lg:col-span-7 bg-[#F6F9E6] border border-[#111110]/10 rounded-3xl p-6 sm:p-8 divide-y divide-black/[0.08]"
           >
             <div className="pb-6">
               <div className="flex items-center gap-3.5 mb-2.5">
-                <span className="w-7 h-7 rounded-lg bg-[#E3FF42] text-[#111110] font-mono text-xs font-bold flex items-center justify-center shrink-0 tabular-nums border border-black/[0.08]">
+                <span className="w-7 h-7 rounded-lg bg-[#E3FF42] text-[#111110] font-mono text-xs font-bold flex items-center justify-center shrink-0 tabular-nums border border-[#111110]/15">
                   01
                 </span>
                 <h3 className="font-display text-lg sm:text-xl font-bold text-[#111110]">
                   In-App Account Deactivation
                 </h3>
               </div>
-              <div className="pl-10 space-y-2 text-sm sm:text-base text-[#5C5B56]">
+              <div className="pl-10 space-y-2 text-sm sm:text-base text-[#4A4B44]">
                 <p>
                   Deactivated accounts are immediately hidden from neighborhood circles and
                   scheduled for profile, photo, and personal data removal.
@@ -66,14 +68,14 @@ export function SafetyAndAccountSection() {
 
             <div className="py-6">
               <div className="flex items-center gap-3.5 mb-2.5">
-                <span className="w-7 h-7 rounded-lg bg-[#E3FF42] text-[#111110] font-mono text-xs font-bold flex items-center justify-center shrink-0 tabular-nums border border-black/[0.08]">
+                <span className="w-7 h-7 rounded-lg bg-[#E3FF42] text-[#111110] font-mono text-xs font-bold flex items-center justify-center shrink-0 tabular-nums border border-[#111110]/15">
                   02
                 </span>
                 <h3 className="font-display text-lg sm:text-xl font-bold text-[#111110]">
                   Email Deletion Request
                 </h3>
               </div>
-              <div className="pl-10 space-y-2 text-sm sm:text-base text-[#5C5B56]">
+              <div className="pl-10 space-y-2 text-sm sm:text-base text-[#4A4B44]">
                 <p>
                   Send an email from your registered address to{' '}
                   <a
@@ -91,14 +93,14 @@ export function SafetyAndAccountSection() {
 
             <div className="pt-6">
               <div className="flex items-center gap-3.5 mb-2.5">
-                <span className="w-7 h-7 rounded-lg bg-[#E3FF42] text-[#111110] font-mono text-xs font-bold flex items-center justify-center shrink-0 tabular-nums border border-black/[0.08]">
+                <span className="w-7 h-7 rounded-lg bg-[#E3FF42] text-[#111110] font-mono text-xs font-bold flex items-center justify-center shrink-0 tabular-nums border border-[#111110]/15">
                   03
                 </span>
                 <h3 className="font-display text-lg sm:text-xl font-bold text-[#111110]">
                   Child Safety &amp; Public Venue Standards
                 </h3>
               </div>
-              <div className="pl-10 space-y-2 text-sm sm:text-base text-[#5C5B56]">
+              <div className="pl-10 space-y-2 text-sm sm:text-base text-[#4A4B44]">
                 <p>
                   HELLO is built for adult community gatherings in verifiable public spaces and
                   enforces zero-tolerance Child Sexual Abuse and Exploitation (CSAE) prevention

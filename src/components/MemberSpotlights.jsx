@@ -5,18 +5,7 @@ import {
   SpotlightSurface,
 } from './ui/MotionPrimitives';
 
-interface SpotlightMember {
-  id: string;
-  name: string;
-  occupation: string;
-  neighborhood: string;
-  circle: string;
-  tenure: string;
-  quote: string;
-  avatar: string;
-}
-
-const SPOTLIGHT_MEMBERS: SpotlightMember[] = [
+const SPOTLIGHT_MEMBERS = [
   {
     id: 'sp-1',
     name: 'Priya Deshpande',
@@ -85,16 +74,18 @@ const SPOTLIGHT_MEMBERS: SpotlightMember[] = [
   },
 ];
 
-function SpotlightCard({ member }: { member: SpotlightMember }) {
+export { SPOTLIGHT_MEMBERS };
+
+function SpotlightCard({ member }) {
   return (
     <SpotlightSurface
-      spotlightColor="rgba(227, 255, 66, 0.28)"
-      className="w-[300px] sm:w-[350px] shrink-0 bg-white border border-black/[0.08] rounded-2xl p-5 sm:p-6 shadow-xs"
+      spotlightColor="rgba(227, 255, 66, 0.16)"
+      className="w-[300px] sm:w-[350px] shrink-0 bg-[#1B1B19] border border-white/10 rounded-2xl p-5 sm:p-6"
     >
       <div className="h-full flex flex-col justify-between">
         <div>
           <div className="flex items-center gap-3.5 mb-4">
-            <div className="w-12 h-12 rounded-full overflow-hidden border border-black/10 bg-[#F6F6F4] shrink-0">
+            <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#E3FF42]/60 bg-[#262623] shrink-0">
               <SafeImage
                 src={member.avatar}
                 alt={`${member.name} in ${member.neighborhood}`}
@@ -103,22 +94,22 @@ function SpotlightCard({ member }: { member: SpotlightMember }) {
               />
             </div>
             <div className="min-w-0">
-              <h3 className="font-display text-base font-bold text-[#111110] truncate">
+              <h3 className="font-display text-base font-bold text-white truncate">
                 {member.name}
               </h3>
-              <p className="text-xs text-[#5C5B56] truncate">
+              <p className="text-xs text-neutral-400 truncate">
                 {member.occupation} · {member.neighborhood}
               </p>
             </div>
           </div>
 
-          <blockquote className="text-sm sm:text-[15px] leading-[1.6] text-[#111110] mb-5">
+          <blockquote className="text-sm sm:text-[15px] leading-[1.6] text-neutral-200 mb-5">
             “{member.quote}”
           </blockquote>
         </div>
 
-        <div className="pt-3.5 border-t border-black/[0.06] flex items-center justify-between gap-2 text-xs text-[#5C5B56]">
-          <span className="font-medium text-[#111110] truncate">{member.circle}</span>
+        <div className="pt-3.5 border-t border-white/10 flex items-center justify-between gap-2 text-xs text-neutral-400">
+          <span className="font-semibold text-[#E3FF42] truncate">{member.circle}</span>
           <span aria-hidden="true">·</span>
           <span className="font-mono text-[11px] tabular-nums shrink-0">{member.tenure}</span>
         </div>
@@ -132,14 +123,14 @@ export function MemberSpotlights() {
     <section
       id="spotlights"
       aria-label="Member Spotlights"
-      className="bg-white text-[#111110] py-16 sm:py-22 border-b border-black/[0.06] overflow-hidden"
+      className="bg-[#111110] text-white py-16 sm:py-22 border-b border-white/10 overflow-hidden"
     >
       <SectionHeaderReveal className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 mb-9 sm:mb-10">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold text-[#4D5D00] mb-2">
+          <p className="text-sm font-semibold text-[#E3FF42] mb-2">
             Member Spotlights
           </p>
-          <h2 className="font-display font-bold tracking-[-0.01em] leading-[1.06] text-[#111110] text-[clamp(2rem,4vw,3.3rem)]">
+          <h2 className="font-display font-bold tracking-[-0.01em] leading-[1.06] text-white text-[clamp(2rem,4vw,3.3rem)]">
             Real neighbors, real stories from the block.
           </h2>
         </div>

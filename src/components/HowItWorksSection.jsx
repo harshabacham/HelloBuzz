@@ -8,26 +8,20 @@ import {
 } from './ui/MotionPrimitives';
 import { HelloLogo } from './ui/HelloLogo';
 
-const STEP_BADGES = [
-  'bg-[#E3FF42] text-[#111110]',
-  'bg-[#111110] text-[#E3FF42]',
-  'bg-[#E3FF42] text-[#111110]',
-];
-
 export function HowItWorksSection() {
   const reducedMotion = usePrefersReducedMotion();
 
   return (
     <section
       id="how-it-works"
-      className="bg-[#F6F6F4] text-[#111110] py-16 sm:py-24 border-b border-black/[0.06]"
+      className="bg-[#E3FF42] text-[#111110] py-16 sm:py-24 border-b border-black/[0.08]"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
         <SectionHeaderReveal className="max-w-2xl mb-10 sm:mb-14">
-          <p className="text-sm font-semibold text-[#4D5D00] mb-2">
+          <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#111110] mb-2">
             How HELLO works
           </p>
-          <h2 className="font-display font-bold tracking-[-0.01em] leading-[1.06] text-[#111110] text-[clamp(2rem,4vw,3.3rem)]">
+          <h2 className="font-display font-bold tracking-[-0.02em] leading-[1.06] text-[#111110] text-[clamp(2rem,4vw,3.3rem)]">
             Off the screen in under three minutes.
           </h2>
         </SectionHeaderReveal>
@@ -47,14 +41,10 @@ export function HowItWorksSection() {
                   damping: 24,
                   delay: idx * 0.08,
                 }}
-                className="p-5 sm:p-6 rounded-2xl border border-black/[0.08] bg-white shadow-xs"
+                className="p-5 sm:p-6 rounded-2xl border border-[#111110]/12 bg-white shadow-sm"
               >
                 <div className="flex items-center gap-3.5 mb-2">
-                  <span
-                    className={`w-8 h-8 rounded-full font-mono text-xs font-bold flex items-center justify-center shrink-0 tabular-nums border border-black/[0.08] ${
-                      STEP_BADGES[idx % STEP_BADGES.length]
-                    }`}
-                  >
+                  <span className="w-8 h-8 rounded-full font-mono text-xs font-bold flex items-center justify-center shrink-0 tabular-nums bg-[#111110] text-[#E3FF42]">
                     {item.step}
                   </span>
                   <h3 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.005em] text-[#111110]">
@@ -62,11 +52,11 @@ export function HowItWorksSection() {
                   </h3>
                 </div>
 
-                <p className="text-sm sm:text-base leading-[1.6] text-[#5C5B56] pl-11">
+                <p className="text-sm sm:text-base leading-[1.6] text-[#4A4B44] pl-11">
                   {item.description}
                 </p>
 
-                <p className="font-mono text-xs font-medium text-[#4D5D00] pl-11 mt-2.5">
+                <p className="font-mono text-xs font-bold text-[#111110] pl-11 mt-2.5">
                   {item.appHint}
                 </p>
               </motion.article>

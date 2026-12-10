@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { SafeImage } from './SafeImage';
@@ -45,17 +46,17 @@ export function HeroSection() {
             href={GOOGLE_PLAY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 text-sm font-semibold text-white bg-[#111110] hover:bg-[#E3FF42] hover:text-[#111110] rounded-full shadow-sm transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111110]"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 text-sm font-bold text-[#111110] bg-[#E3FF42] hover:bg-[#111110] hover:text-[#E3FF42] border border-[#111110]/15 rounded-full shadow-sm transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111110]"
           >
             <span>Get the App</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
 
-          <a
-            href="#stories"
-            className="inline-flex items-center justify-center gap-2.5 min-h-[44px] pl-2 pr-5 py-1.5 text-sm font-semibold text-[#111110] bg-white hover:bg-[#E3FF42]/35 border border-black/12 rounded-full shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111110]"
+          <Link
+            to="/people"
+            className="inline-flex items-center justify-center gap-2.5 min-h-[44px] pl-2 pr-5 py-1.5 text-sm font-semibold text-[#111110] bg-white hover:bg-[#F6F9E6] border border-[#111110]/15 rounded-full shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111110]"
           >
-            <span className="w-7 h-7 rounded-full overflow-hidden border border-black/10 shrink-0 bg-[#F6F6F4]">
+            <span className="w-7 h-7 rounded-full overflow-hidden border border-[#111110]/15 shrink-0 bg-[#F6F9E6]">
               <SafeImage
                 src="/src/assets/images/hello_portrait_priya_1794897954208.jpg"
                 alt=""
@@ -63,7 +64,7 @@ export function HeroSection() {
               />
             </span>
             <span>Explore Stories</span>
-          </a>
+          </Link>
         </motion.div>
       </div>
 

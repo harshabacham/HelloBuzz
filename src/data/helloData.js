@@ -1,58 +1,12 @@
-export type HappeningCategory = 'All' | 'Movement' | 'Food & Chai' | 'Books & Music' | 'Craft';
-
-export interface HappeningItem {
-  id: string;
-  title: string;
-  category: Exclude<HappeningCategory, 'All'>;
-  schedule: string;
-  venue: string;
-  host: string;
-  spotsLeft: number;
-  capacity: number;
-  distanceKm: number;
-  vibeNote: string;
-}
-
-export interface NeighborhoodCircle {
-  id: string;
-  city: string;
-  neighborhood: string;
-  pinCode: string;
-  activeCircles: number;
-  weeklyGatherings: number;
-  featuredHappenings: HappeningItem[];
-}
-
-export interface HeroMomentCard {
-  id: string;
-  title: string;
-  meta: string;
-  neighborhood: string;
-  image: string;
-  imageAlt: string;
-  caption: string;
-}
-
-export interface OrganizerStory {
-  id: string;
-  name: string;
-  role: string;
-  neighborhood: string;
-  statValue: string;
-  statUnit: string;
-  quote: string;
-  image: string;
-  imageAlt: string;
-}
-
-export const HERO_MOMENTS: HeroMomentCard[] = [
+export const HERO_MOMENTS = [
   {
     id: 'moment-courtyard',
     title: 'Golden Hour Espresso & Sketchbooks',
     meta: 'Thu · 6:00 PM · 14 neighbors',
     neighborhood: 'Indiranagar 12th Main',
     image: '/src/assets/images/hello_weekend_courtyard_ritual_1794898751937.jpg',
-    imageAlt: 'Neighbors laughing over filter coffee and sketchbooks at a terracotta garden cafe in Bengaluru',
+    imageAlt:
+      'Neighbors laughing over filter coffee and sketchbooks at a terracotta garden cafe in Bengaluru',
     caption: 'Small courtyard tables capped at 16 people so everyone at the table actually meets.',
   },
   {
@@ -70,7 +24,8 @@ export const HERO_MOMENTS: HeroMomentCard[] = [
     meta: 'Fri · 8:00 PM · 12 seats',
     neighborhood: 'Pali Hill Terrace',
     image: '/src/assets/images/hello_mumbai_supper_club_1794898749979.jpg',
-    imageAlt: 'Indian neighbors sharing a home-cooked coastal dinner on a bougainvillea-lit Bandra terrace',
+    imageAlt:
+      'Indian neighbors sharing a home-cooked coastal dinner on a bougainvillea-lit Bandra terrace',
     caption: 'Home-cooked regional menus shared with neighbors from the same pin code.',
   },
   {
@@ -79,7 +34,8 @@ export const HERO_MOMENTS: HeroMomentCard[] = [
     meta: 'Sun · 4:30 PM · 18 guests',
     neighborhood: 'Hauz Khas Studio',
     image: '/src/assets/images/hello_reading_circle_color_1794898770103.jpg',
-    imageAlt: 'Weekend silent reading circle and paperback book swap under frangipani trees in a garden cafe',
+    imageAlt:
+      'Weekend silent reading circle and paperback book swap under frangipani trees in a garden cafe',
     caption: 'Bring one dog-eared novel, trade notes over iced coffee, leave with something new.',
   },
 ];
@@ -103,7 +59,7 @@ export const PLATFORM_PILLARS = [
   },
 ];
 
-export const HAPPENING_CATEGORIES: HappeningCategory[] = [
+export const HAPPENING_CATEGORIES = [
   'All',
   'Movement',
   'Food & Chai',
@@ -111,7 +67,7 @@ export const HAPPENING_CATEGORIES: HappeningCategory[] = [
   'Craft',
 ];
 
-export const NEIGHBORHOODS: NeighborhoodCircle[] = [
+export const NEIGHBORHOODS = [
   {
     id: 'indiranagar',
     city: 'Bengaluru',
@@ -130,7 +86,8 @@ export const NEIGHBORHOODS: NeighborhoodCircle[] = [
         spotsLeft: 6,
         capacity: 20,
         distanceKm: 0.8,
-        vibeNote: 'Easy conversational 6:30/km pace, followed by brass-tumbler coffee on 100ft Road.',
+        vibeNote:
+          'Easy conversational 6:30/km pace, followed by brass-tumbler coffee on 100ft Road.',
       },
       {
         id: 'blr-2',
@@ -142,7 +99,8 @@ export const NEIGHBORHOODS: NeighborhoodCircle[] = [
         spotsLeft: 4,
         capacity: 14,
         distanceKm: 1.3,
-        vibeNote: '45 minutes of phone-free reading under the rain trees, then 30 minutes of book trades.',
+        vibeNote:
+          '45 minutes of phone-free reading under the rain trees, then 30 minutes of book trades.',
       },
       {
         id: 'blr-3',
@@ -222,7 +180,8 @@ export const NEIGHBORHOODS: NeighborhoodCircle[] = [
         spotsLeft: 7,
         capacity: 18,
         distanceKm: 0.9,
-        vibeNote: 'Spot rose-ringed parakeets and owls before the city wakes up. Binoculars optional.',
+        vibeNote:
+          'Spot rose-ringed parakeets and owls before the city wakes up. Binoculars optional.',
       },
       {
         id: 'del-2',
@@ -234,7 +193,8 @@ export const NEIGHBORHOODS: NeighborhoodCircle[] = [
         spotsLeft: 6,
         capacity: 15,
         distanceKm: 1.4,
-        vibeNote: 'Golden-hour architectural walk around the medieval reservoir and market lanes.',
+        vibeNote:
+          'Golden-hour architectural walk around the medieval reservoir and market lanes.',
       },
       {
         id: 'del-3',
@@ -246,7 +206,8 @@ export const NEIGHBORHOODS: NeighborhoodCircle[] = [
         spotsLeft: 4,
         capacity: 12,
         distanceKm: 1.8,
-        vibeNote: 'Catan, Sequence, and masala chai. Solo attendees are matched straight to a table.',
+        vibeNote:
+          'Catan, Sequence, and masala chai. Solo attendees are matched straight to a table.',
       },
     ],
   },
@@ -322,7 +283,7 @@ export const HOW_IT_WORKS_STEPS = [
   },
 ];
 
-export const ORGANIZER_STORIES: OrganizerStory[] = [
+export const ORGANIZER_STORIES = [
   {
     id: 'story-1',
     name: 'Meera Nair',
@@ -333,7 +294,8 @@ export const ORGANIZER_STORIES: OrganizerStory[] = [
     quote:
       'Before HELLO, organizing a Sunday book hour meant chasing three dead messaging groups. Now people two lanes over claim one of twelve chairs and show up on time.',
     image: '/src/assets/images/hello_reading_circle_color_1794898770103.jpg',
-    imageAlt: 'Neighbors reading paperbacks together under frangipani trees in an outdoor courtyard cafe',
+    imageAlt:
+      'Neighbors reading paperbacks together under frangipani trees in an outdoor courtyard cafe',
   },
   {
     id: 'story-2',

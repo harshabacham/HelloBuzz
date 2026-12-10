@@ -1,16 +1,10 @@
-interface HelloLogoProps {
-  variant?: 'default' | 'onDark';
-  size?: 'sm' | 'md' | 'lg';
-  className?: string;
-}
-
-const SIZE_CLASSES: Record<NonNullable<HelloLogoProps['size']>, string> = {
+const SIZE_CLASSES = {
   sm: 'h-9 w-auto',
   md: 'h-11 sm:h-12 w-auto',
   lg: 'h-24 sm:h-28 w-auto',
 };
 
-const DARK_BADGE_PADDING: Record<NonNullable<HelloLogoProps['size']>, string> = {
+const DARK_BADGE_PADDING = {
   sm: 'p-1 rounded-xl',
   md: 'p-1.5 rounded-2xl',
   lg: 'p-2.5 rounded-3xl',
@@ -20,7 +14,7 @@ export function HelloLogo({
   variant = 'default',
   size = 'md',
   className = '',
-}: HelloLogoProps) {
+}) {
   const isDark = variant === 'onDark';
 
   if (isDark) {

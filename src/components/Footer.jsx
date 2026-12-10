@@ -1,12 +1,14 @@
+import { Link } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight, Mail } from 'lucide-react';
 import { HelloLogo } from './ui/HelloLogo';
 import { GOOGLE_PLAY_URL } from './ui/StoreBadges';
 
 const SHOWCASE_LINKS = [
-  { label: 'Community', href: '#spotlights' },
-  { label: 'Stories', href: '#stories' },
-  { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Safety', href: '#safety' },
+  { label: 'Home', to: '/' },
+  { label: 'Community', to: '/community' },
+  { label: 'People', to: '/people' },
+  { label: 'How It Works', to: '/how-it-works' },
+  { label: 'Safety', to: '/safety' },
 ];
 
 export function Footer() {
@@ -27,13 +29,13 @@ export function Footer() {
         <div className="py-12 sm:py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="space-y-3">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <a
-                href="#"
+              <Link
+                to="/"
                 aria-label="HELLO home"
                 className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E3FF42] rounded-sm"
               >
                 <HelloLogo variant="onDark" size="md" />
-              </a>
+              </Link>
               <span className="font-mono text-xs text-neutral-400">
                 App Showcase <span aria-hidden="true">·</span> com.hellobuzz.in
               </span>
@@ -96,13 +98,13 @@ export function Footer() {
             className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-neutral-400"
           >
             {SHOWCASE_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
+              <Link
+                key={item.to}
+                to={item.to}
                 className="inline-flex items-center min-h-[40px] hover:text-[#E3FF42] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3FF42] rounded-sm"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <a
               href="mailto:childsafety@hellobuzz.in"
