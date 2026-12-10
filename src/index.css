@@ -6,11 +6,11 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-canvas: #FFFFFF;
-  --color-surface: #F6F6F7;
+  --color-surface: #F6F6F4;
   --color-ink: #111110;
-  --color-muted: #5C5952;
-  --color-accent: #E84A27;
-  --color-accent-hover: #D13B1A;
+  --color-muted: #5C5B56;
+  --color-accent: #E3FF42;
+  --color-accent-hover: #D6F52E;
 }
 
 @layer base {

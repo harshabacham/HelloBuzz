@@ -3,7 +3,7 @@ import { HelloLogo } from './ui/HelloLogo';
 import { GOOGLE_PLAY_URL } from './ui/StoreBadges';
 
 const SHOWCASE_LINKS = [
-  { label: 'Circles', href: '#circles' },
+  { label: 'Community', href: '#spotlights' },
   { label: 'Stories', href: '#stories' },
   { label: 'How It Works', href: '#how-it-works' },
   { label: 'Safety', href: '#safety' },
@@ -21,7 +21,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#111110] text-[#FDFBF7] border-t border-black/10">
+    <footer className="bg-[#111110] text-white border-t border-white/10">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* App Showcase Closing Band */}
         <div className="py-12 sm:py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
@@ -30,7 +30,7 @@ export function Footer() {
               <a
                 href="#"
                 aria-label="HELLO home"
-                className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E84A27] rounded-sm"
+                className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E3FF42] rounded-sm"
               >
                 <HelloLogo variant="onDark" size="md" />
               </a>
@@ -51,7 +51,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Get HELLO on Google Play"
-              className="inline-flex items-center gap-3 min-h-[48px] px-4 py-2 rounded-xl bg-[#1D1D1B] hover:bg-[#282825] border border-white/15 text-white transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E84A27]"
+              className="inline-flex items-center gap-3 min-h-[48px] px-4 py-2 rounded-xl bg-[#1C1C1A] hover:bg-[#282825] border border-white/15 hover:border-[#E3FF42]/60 text-white transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3FF42]"
             >
               <svg
                 aria-hidden="true"
@@ -99,16 +99,16 @@ export function Footer() {
               <a
                 key={item.href}
                 href={item.href}
-                className="inline-flex items-center min-h-[40px] hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E84A27] rounded-sm"
+                className="inline-flex items-center min-h-[40px] hover:text-[#E3FF42] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3FF42] rounded-sm"
               >
                 {item.label}
               </a>
             ))}
             <a
               href="mailto:childsafety@hellobuzz.in"
-              className="inline-flex items-center gap-1.5 min-h-[40px] hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E84A27] rounded-sm"
+              className="inline-flex items-center gap-1.5 min-h-[40px] hover:text-[#E3FF42] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3FF42] rounded-sm"
             >
-              <Mail className="w-3.5 h-3.5 text-[#E84A27] shrink-0" aria-hidden="true" />
+              <Mail className="w-3.5 h-3.5 text-[#E3FF42] shrink-0" aria-hidden="true" />
               <span>childsafety@hellobuzz.in</span>
             </a>
           </nav>
@@ -125,7 +125,7 @@ export function Footer() {
             <button
               type="button"
               onClick={handleBackToTop}
-              className="inline-flex items-center gap-1.5 min-h-[40px] px-2 -mx-2 text-xs font-medium text-neutral-300 hover:text-white transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E84A27] rounded-sm"
+              className="inline-flex items-center gap-1.5 min-h-[40px] px-2 -mx-2 text-xs font-medium text-neutral-300 hover:text-[#E3FF42] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3FF42] rounded-sm"
             >
               <span>Back to top</span>
               <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />

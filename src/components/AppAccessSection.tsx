@@ -7,26 +7,26 @@ import { GOOGLE_PLAY_URL, StoreBadges } from './ui/StoreBadges';
 const APP_SPECS = [
   {
     icon: Smartphone,
-    accent: 'text-[#FF6B4A]',
+    accent: 'text-[#E3FF42]',
     label: 'Android Package',
     value: 'com.hellobuzz.in',
     href: GOOGLE_PLAY_URL,
   },
   {
     icon: MapPin,
-    accent: 'text-[#F4B41A]',
+    accent: 'text-[#E3FF42]',
     label: 'Launch Cities',
     value: 'Bengaluru · Mumbai · Delhi NCR · Hyderabad',
   },
   {
     icon: Users,
-    accent: 'text-[#8BD3B2]',
+    accent: 'text-[#E3FF42]',
     label: 'Table Format',
     value: 'Small circles capped at 12–24 seats',
   },
   {
     icon: ShieldCheck,
-    accent: 'text-[#60A5FA]',
+    accent: 'text-[#E3FF42]',
     label: 'Venue Standard',
     value: 'Verified hosts in public neighborhood spots',
   },
@@ -36,17 +36,17 @@ export function AppAccessSection() {
   return (
     <section
       id="download"
-      className="bg-white text-[#141413] py-16 sm:py-24 border-b border-black/[0.06]"
+      className="bg-[#F6F6F4] text-[#111110] py-16 sm:py-24 border-b border-black/[0.06]"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
         <MotionCardEntrance direction="up">
-          <div className="bg-[#141413] text-[#FDFBF7] rounded-3xl p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="bg-[#111110] text-white rounded-3xl p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left 6 columns: Download callout */}
             <SectionHeaderReveal delay={0.05} className="lg:col-span-6">
-              <p className="text-sm font-semibold text-[#F4B41A] mb-3">
+              <p className="text-sm font-semibold text-[#E3FF42] mb-3">
                 Get the Mobile App
               </p>
-              <h2 className="font-display font-bold tracking-[-0.035em] leading-[1.03] text-[#FDFBF7] text-[clamp(2rem,4.2vw,3.5rem)] mb-4">
+              <h2 className="font-display font-bold tracking-[-0.035em] leading-[1.03] text-white text-[clamp(2rem,4.2vw,3.5rem)] mb-4">
                 Step into your corner on HELLO.
               </h2>
               <p className="text-base sm:text-lg leading-[1.6] text-neutral-300 max-w-[44ch] mb-7">
@@ -69,7 +69,7 @@ export function AppAccessSection() {
                             href={spec.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs text-neutral-300 hover:text-white underline underline-offset-4 font-mono mt-0.5 transition-colors"
+                            className="inline-flex items-center gap-1 text-xs text-neutral-300 hover:text-[#E3FF42] underline underline-offset-4 font-mono mt-0.5 transition-colors"
                           >
                             <span>{spec.value}</span>
                             <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
@@ -88,7 +88,7 @@ export function AppAccessSection() {
 
             {/* Right 6 columns: Editorial visual preview card */}
             <MotionCardEntrance direction="right" delay={0.1} className="lg:col-span-6">
-              <div className="relative rounded-2xl overflow-hidden border border-white/12 bg-[#1F1F1D] aspect-[4/3] shadow-2xl">
+              <div className="relative rounded-2xl overflow-hidden border border-white/12 bg-[#1C1C1A] aspect-[4/3] shadow-2xl">
                 <SafeImage
                   src={HERO_MOMENTS[0].image}
                   alt={HERO_MOMENTS[0].imageAlt}
@@ -98,7 +98,7 @@ export function AppAccessSection() {
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-4">
                   <div>
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#F4B41A]">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#E3FF42]">
                       HELLO for Android
                     </p>
                     <p className="font-display text-lg sm:text-xl font-bold text-white leading-snug mt-0.5">
@@ -110,7 +110,7 @@ export function AppAccessSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Open HELLO on Google Play"
-                    className="w-10 h-10 rounded-full bg-white text-[#141413] hover:bg-[#E3FF42] flex items-center justify-center shrink-0 transition-colors"
+                    className="w-10 h-10 rounded-full bg-[#E3FF42] text-[#111110] hover:bg-white flex items-center justify-center shrink-0 transition-colors"
                   >
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </a>

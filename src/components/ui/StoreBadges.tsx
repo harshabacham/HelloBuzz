@@ -14,10 +14,10 @@ export function StoreBadges({
 }: StoreBadgesProps) {
   const buttonStyle =
     variant === 'onDark'
-      ? 'bg-[#232321] hover:bg-[#2F2F2C] border border-white/20'
-      : 'bg-[#141413] hover:bg-[#262624] border border-black/15';
+      ? 'bg-[#1F1F1D] hover:bg-[#2A2A27] border border-white/20 hover:border-[#E3FF42]/60'
+      : 'bg-[#111110] hover:bg-[#262624] border border-black/15';
 
-  const noteStyle = variant === 'onDark' ? 'text-neutral-400' : 'text-[#5C5952]';
+  const noteStyle = variant === 'onDark' ? 'text-neutral-400' : 'text-[#5C5B56]';
 
   return (
     <div className={`flex flex-wrap items-center justify-center gap-3.5 ${className}`}>
@@ -26,7 +26,7 @@ export function StoreBadges({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Get HELLO on Google Play"
-        className={`inline-flex items-center gap-3 min-h-[48px] px-4 py-2 text-white rounded-xl shadow-sm transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E84A27] ${buttonStyle}`}
+        className={`inline-flex items-center gap-3 min-h-[48px] px-4 py-2 text-white rounded-xl shadow-sm transition-all duration-150 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3FF42] ${buttonStyle}`}
       >
         <svg
           aria-hidden="true"

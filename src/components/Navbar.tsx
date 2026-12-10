@@ -6,7 +6,7 @@ import { HelloLogo } from './ui/HelloLogo';
 import { GOOGLE_PLAY_URL } from './ui/StoreBadges';
 
 const NAV_LINKS = [
-  { label: 'Circles', href: '#circles' },
+  { label: 'Community', href: '#spotlights' },
   { label: 'People', href: '#stories' },
   { label: 'How It Works', href: '#how-it-works' },
   { label: 'Safety', href: '#safety' },
@@ -16,25 +16,25 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-black/[0.04] text-[#0F172A]">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-black/[0.06] text-[#111110]">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-8">
         <a
           href="#"
           aria-label="HELLO home"
-          className="inline-flex items-center shrink-0 transition-transform duration-150 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E84A27] rounded-sm"
+          className="inline-flex items-center shrink-0 transition-transform duration-150 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111110] rounded-sm"
         >
           <HelloLogo size="md" />
         </a>
 
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 ml-auto text-[13.5px] font-medium text-[#374151]"
+          className="hidden md:flex items-center gap-7 ml-auto text-[13.5px] font-medium text-[#52524E]"
         >
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="hover:text-[#0F172A] underline-offset-4 hover:underline transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E84A27] rounded-sm"
+              className="hover:text-[#111110] underline-offset-4 hover:underline decoration-[#E3FF42] decoration-2 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111110] rounded-sm"
             >
               {link.label}
             </a>
@@ -46,7 +46,7 @@ export function Navbar() {
             href={GOOGLE_PLAY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 py-2 text-[13px] font-semibold text-white bg-[#0F172A] hover:bg-[#E84A27] rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E84A27]"
+            className="hidden sm:inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 py-2 text-[13px] font-semibold text-white bg-[#111110] hover:bg-[#E3FF42] hover:text-[#111110] rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111110]"
           >
             <span>Get the App</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -58,7 +58,7 @@ export function Navbar() {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-[#0F172A] hover:bg-black/[0.05] rounded-lg transition-colors duration-150 cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-[#111110] hover:bg-[#F6F6F4] rounded-lg transition-colors duration-150 cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -83,7 +83,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="min-h-[44px] flex items-center px-3 text-base font-medium text-[#0F172A] hover:bg-[#F6F6F7] rounded-lg transition-colors duration-150"
+                  className="min-h-[44px] flex items-center px-3 text-base font-medium text-[#111110] hover:bg-[#E3FF42]/45 rounded-lg transition-colors duration-150"
                 >
                   {link.label}
                 </a>
@@ -95,7 +95,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0F172A] hover:bg-[#E84A27] rounded-full transition-colors duration-150"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#111110] hover:bg-[#E3FF42] hover:text-[#111110] rounded-full transition-colors duration-150"
               >
                 <span>Get the App</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -150,7 +150,7 @@ interface SpotlightSurfaceProps {
 export function SpotlightSurface({
   children,
   className = '',
-  spotlightColor = 'rgba(232, 74, 39, 0.10)',
+  spotlightColor = 'rgba(227, 255, 66, 0.24)',
 }: SpotlightSurfaceProps) {
   const mouseX = useMotionValue(-300);
   const mouseY = useMotionValue(-300);
@@ -275,7 +275,7 @@ export function SlidingPillTabs<T extends string>({
       className={`inline-flex items-center gap-1 p-1 rounded-full overflow-x-auto no-scrollbar ${
         isDark
           ? 'bg-[#141413] border border-white/12'
-          : 'bg-[#F4F0E8] border border-black/[0.06]'
+          : 'bg-[#F6F6F4] border border-black/[0.06]'
       } ${className}`}
     >
       {items.map((item) => {
@@ -287,7 +287,7 @@ export function SlidingPillTabs<T extends string>({
             role="tab"
             aria-selected={isActive}
             onClick={() => onChange(item.id)}
-            className={`relative min-h-[38px] px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E84A27] ${
+            className={`relative min-h-[38px] px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111110] ${
               isActive
                 ? isDark
                   ? 'text-[#141413]'
@@ -329,7 +329,7 @@ export function ScrollProgressBar() {
   return (
     <motion.div
       aria-hidden="true"
-      className="h-[2px] bg-[#E84A27] origin-left"
+      className="h-[3px] bg-[#E3FF42] origin-left"
       style={{ scaleX }}
     />
   );

@@ -13,10 +13,6 @@ import {
 import { GOOGLE_PLAY_URL, StoreBadges } from './ui/StoreBadges';
 import { HelloLogo } from './ui/HelloLogo';
 
-interface VibeTribeShowcaseProps {
-  onJumpToCategory?: (category: HappeningCategory) => void;
-}
-
 const MOSAIC_TOP = [
   { id: 'm1', name: 'Priya', image: '/src/assets/images/hello_portrait_priya_1794897954208.jpg' },
   { id: 'm2', name: 'Diya', image: '/src/assets/images/hello_phone_portrait_one_1794848120077.jpg' },
@@ -53,7 +49,7 @@ const CATEGORY_QUICK_ICONS: Array<{
   { category: 'Craft', label: 'Craft', Icon: Palette },
 ];
 
-export function VibeTribeShowcase({ onJumpToCategory }: VibeTribeShowcaseProps) {
+export function VibeTribeShowcase() {
   const [bentoHovered, setBentoHovered] = useState(false);
   const [activeIdentityIdx, setActiveIdentityIdx] = useState<number>(1);
   const mosaicRef = useRef<HTMLDivElement | null>(null);
@@ -94,7 +90,7 @@ export function VibeTribeShowcase({ onJumpToCategory }: VibeTribeShowcaseProps) 
                   opacity: { duration: 0.35, delay: idx * 0.04 },
                   scale: { type: 'spring', stiffness: 300, damping: 22, delay: idx * 0.04 },
                 }}
-                className={`aspect-square rounded-2xl overflow-hidden border border-black/[0.08] bg-[#F6F6F7] shadow-xs ${
+                className={`aspect-square rounded-2xl overflow-hidden border border-black/[0.08] bg-[#F6F6F4] shadow-xs ${
                   idx % 2 === 1 ? 'sm:translate-y-3' : ''
                 }`}
               >
@@ -114,7 +110,7 @@ export function VibeTribeShowcase({ onJumpToCategory }: VibeTribeShowcaseProps) 
               <br />
               among neighbors
             </h2>
-            <p className="text-sm sm:text-base text-[#5C5952] max-w-[40ch] mx-auto mb-6">
+            <p className="text-sm sm:text-base text-[#5C5B56] max-w-[40ch] mx-auto mb-6">
               Dive into living neighborhood circles where familiar faces and weekend plans meet
               effortlessly.
             </p>
@@ -136,7 +132,7 @@ export function VibeTribeShowcase({ onJumpToCategory }: VibeTribeShowcaseProps) 
                   opacity: { duration: 0.35, delay: idx * 0.04 },
                   scale: { type: 'spring', stiffness: 300, damping: 22, delay: idx * 0.04 },
                 }}
-                className={`aspect-square rounded-2xl overflow-hidden border border-black/[0.08] bg-[#F6F6F7] shadow-xs ${
+                className={`aspect-square rounded-2xl overflow-hidden border border-black/[0.08] bg-[#F6F6F4] shadow-xs ${
                   idx % 2 === 0 ? 'sm:-translate-y-2' : ''
                 }`}
               >
@@ -153,14 +149,14 @@ export function VibeTribeShowcase({ onJumpToCategory }: VibeTribeShowcaseProps) 
       </div>
 
       {/* 2. Animated 2x2 Asymmetric Bento Showcase */}
-      <div className="py-16 sm:py-22 bg-[#F6F6F7] border-b border-black/[0.06]">
+      <div className="py-16 sm:py-22 bg-[#F6F6F4] border-b border-black/[0.06]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
           <SectionHeaderReveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#5C5952] mb-2">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#4D5D00] mb-2">
               YOUR STORYTELLING
             </p>
             <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.06] text-[#111110] text-[clamp(2.2rem,4.5vw,3.6rem)]">
-              Every corner <span className="text-[#8C8982]">tells a story</span>
+              Every corner <span className="text-[#5C5B56]">tells a story</span>
             </h2>
           </SectionHeaderReveal>
 
@@ -174,10 +170,10 @@ export function VibeTribeShowcase({ onJumpToCategory }: VibeTribeShowcaseProps) 
               >
                 <SpotlightSurface className="bg-white rounded-3xl p-6 sm:p-8 border border-black/[0.06] flex flex-col justify-between min-h-[340px] h-full">
                   <div className="flex items-center justify-between gap-2 mb-6">
-                    <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#5C5952]">
+                    <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#5C5B56]">
                       Local Moments
                     </span>
-                    <span className="px-3 py-1 rounded-full bg-[#2563EB] text-white font-mono text-[11px] font-medium">
+                    <span className="px-3 py-1 rounded-full bg-[#E3FF42] text-[#111110] font-mono text-[11px] font-semibold">
                       @12th_main
                     </span>
                   </div>
@@ -252,15 +248,15 @@ export function VibeTribeShowcase({ onJumpToCategory }: VibeTribeShowcaseProps) 
                     <h3 className="font-display text-xl font-bold text-[#111110]">
                       Connect, Meet, Belong
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#5C5952] mt-1 mb-3">
+                    <p className="text-xs sm:text-sm text-[#5C5B56] mt-1 mb-3">
                       Offering neighbors a real table around their block without group-chat
                       friction.
                     </p>
                     <a
-                      href="#circles"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#E84A27] hover:underline"
+                      href="#spotlights"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#111110] underline decoration-[#E3FF42] decoration-2 underline-offset-4 hover:decoration-[#111110]"
                     >
-                      <span>Preview circles in Indiranagar</span>
+                      <span>Meet Indiranagar neighbors</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   </div>
@@ -268,40 +264,40 @@ export function VibeTribeShowcase({ onJumpToCategory }: VibeTribeShowcaseProps) 
               </div>
             </MotionCardEntrance>
 
-            {/* Top-Right Card: Electric Cobalt Focal Block with Concentric Pulse */}
+            {/* Top-Right Card: Acid-Lime Focal Block with Concentric Pulse */}
             <MotionCardEntrance direction="right" delay={0.06} className="lg:col-span-6">
-              <div className="bg-[#1D3EFF] text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between min-h-[340px] h-full relative overflow-hidden">
+              <div className="bg-[#E3FF42] text-[#111110] rounded-3xl p-6 sm:p-8 flex flex-col justify-between min-h-[340px] h-full border border-black/[0.08] relative overflow-hidden">
                 <div className="relative flex justify-center items-center py-6">
                   {!reducedMotion && (
                     <motion.div
                       aria-hidden="true"
                       animate={{ scale: [1, 1.24, 1], opacity: [0.35, 0.08, 0.35] }}
                       transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-                      className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full border-2 border-white"
+                      className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full border-2 border-[#111110]/25"
                     />
                   )}
                   <motion.div
                     whileHover={{ scale: 1.08, rotate: 6 }}
                     transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                    className="relative z-10 w-38 h-38 sm:w-44 sm:h-44 rounded-full bg-white text-[#111110] flex items-center justify-center shadow-2xl border-8 border-white/25 cursor-default px-4"
+                    className="relative z-10 w-38 h-38 sm:w-44 sm:h-44 rounded-full bg-white text-[#111110] flex items-center justify-center shadow-xl border-8 border-[#111110]/10 cursor-default p-4"
                   >
-                    <HelloLogo size="md" />
+                    <HelloLogo size="lg" />
                   </motion.div>
                 </div>
 
                 <div>
-                  <h3 className="font-display font-bold tracking-[-0.03em] text-2xl sm:text-3xl text-white">
+                  <h3 className="font-display font-bold tracking-[-0.03em] text-2xl sm:text-3xl text-[#111110]">
                     Where Streets Come Alive
                   </h3>
-                  <p className="text-xs sm:text-sm text-blue-100 mt-1 mb-4 max-w-[42ch]">
+                  <p className="text-xs sm:text-sm text-[#3A3A36] mt-1 mb-4 max-w-[42ch]">
                     Small-table caps (12–24 seats) keep conversations warm so solo visitors always
                     feel welcomed.
                   </p>
                   <a
-                    href="#circles"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-white hover:underline"
+                    href="#how-it-works"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#111110] hover:underline underline-offset-4"
                   >
-                    <span>Explore sample circles</span>
+                    <span>See how HELLO works</span>
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                 </div>
@@ -311,7 +307,7 @@ export function VibeTribeShowcase({ onJumpToCategory }: VibeTribeShowcaseProps) 
             {/* Bottom-Left Card: Turn Weekends Into Rituals */}
             <MotionCardEntrance direction="left" delay={0.08} className="lg:col-span-6">
               <div className="group bg-white rounded-3xl overflow-hidden border border-black/[0.06] flex flex-col justify-between min-h-[320px] h-full">
-                <div className="aspect-[16/9] w-full overflow-hidden bg-[#F6F6F7]">
+                <div className="aspect-[16/9] w-full overflow-hidden bg-[#F6F6F4]">
                   <SafeImage
                     src="/src/assets/images/hello_weekend_courtyard_ritual_1794898751937.jpg"
                     alt="Neighbors laughing over weekend filter coffee and sketchbooks in a sunlit garden cafe"
@@ -323,12 +319,12 @@ export function VibeTribeShowcase({ onJumpToCategory }: VibeTribeShowcaseProps) 
                   <h3 className="font-display text-xl font-bold text-[#111110]">
                     Turn Weekends Into Rituals
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#5C5952] mt-1 mb-3">
+                  <p className="text-xs sm:text-sm text-[#5C5B56] mt-1 mb-3">
                     From 6:30 AM run clubs to Sunday paperback swaps right down your lane.
                   </p>
                   <a
                     href="#stories"
-                    className="text-xs font-semibold text-[#111110] hover:text-[#E84A27] transition-colors"
+                    className="text-xs font-semibold text-[#111110] underline decoration-[#E3FF42] decoration-2 underline-offset-4 hover:decoration-[#111110] transition-colors"
                   >
                     Meet local hosts →
                   </a>
@@ -338,13 +334,13 @@ export function VibeTribeShowcase({ onJumpToCategory }: VibeTribeShowcaseProps) 
 
             {/* Bottom-Right Card: Sequential Active-Line Kinetic Highlight */}
             <MotionCardEntrance direction="right" delay={0.12} className="lg:col-span-6">
-              <div className="bg-[#141413] text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between min-h-[320px] h-full">
+              <div className="bg-[#111110] text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between min-h-[320px] h-full">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-400">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#E3FF42]">
                     COM.HELLOBUZZ.IN
                   </span>
                   <span className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
-                    <ArrowUpRight className="w-4 h-4 text-white" aria-hidden="true" />
+                    <ArrowUpRight className="w-4 h-4 text-[#E3FF42]" aria-hidden="true" />
                   </span>
                 </div>
 
@@ -360,7 +356,7 @@ export function VibeTribeShowcase({ onJumpToCategory }: VibeTribeShowcaseProps) 
                           }}
                           transition={{ type: 'spring', stiffness: 320, damping: 26 }}
                           className={`inline-block font-display text-xl sm:text-2xl font-semibold transition-colors duration-200 ${
-                            isActive ? 'text-white font-bold' : 'text-neutral-600'
+                            isActive ? 'text-[#E3FF42] font-bold' : 'text-neutral-600'
                           }`}
                         >
                           {line}
@@ -374,7 +370,7 @@ export function VibeTribeShowcase({ onJumpToCategory }: VibeTribeShowcaseProps) 
                   href={GOOGLE_PLAY_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="self-start inline-flex items-center gap-1.5 min-h-[40px] px-5 py-2 text-xs font-semibold text-[#111110] bg-white hover:bg-[#E3FF42] rounded-full transition-colors whitespace-nowrap"
+                  className="self-start inline-flex items-center gap-1.5 min-h-[40px] px-5 py-2 text-xs font-bold text-[#111110] bg-[#E3FF42] hover:bg-white rounded-full transition-colors whitespace-nowrap"
                 >
                   <span>Get HELLO on Android</span>
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -427,33 +423,20 @@ export function VibeTribeShowcase({ onJumpToCategory }: VibeTribeShowcaseProps) 
               </div>
 
               <div className="mt-8 pt-5 border-t border-black/10 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  {CATEGORY_QUICK_ICONS.map(({ category, label, Icon }, idx) => (
-                    <motion.button
+                <div className="flex flex-wrap items-center gap-3 sm:gap-5">
+                  {CATEGORY_QUICK_ICONS.map(({ category, label, Icon }) => (
+                    <span
                       key={category}
-                      type="button"
-                      onClick={() => onJumpToCategory?.(category)}
-                      initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 'some' }}
-                      whileHover={{ y: -3, scale: 1.04 }}
-                      transition={{
-                        delay: idx * 0.06,
-                        type: 'spring',
-                        stiffness: 340,
-                        damping: 22,
-                      }}
-                      title={`Preview ${label} circles`}
-                      className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-1.5 rounded-full bg-white hover:bg-[#111110] hover:text-white text-[#111110] text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#111110] whitespace-nowrap"
                     >
                       <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{label}</span>
-                    </motion.button>
+                    </span>
                   ))}
                 </div>
 
                 <span className="text-xs font-semibold text-[#111110]">
-                  Pick a category to preview sample circles
+                  Hosted across local neighborhoods every week
                 </span>
               </div>
             </div>
@@ -466,22 +449,22 @@ export function VibeTribeShowcase({ onJumpToCategory }: VibeTribeShowcaseProps) 
               viewport={{ once: true, amount: 'some' }}
               whileHover={reducedMotion ? undefined : { y: -4 }}
               transition={{ type: 'spring', stiffness: 290, damping: 24 }}
-              className="group relative rounded-3xl overflow-hidden bg-[#D61F5E] text-white min-h-[340px] flex flex-col justify-end p-6 sm:p-9"
+              className="group relative rounded-3xl overflow-hidden bg-[#111110] text-white min-h-[340px] flex flex-col justify-end p-6 sm:p-9"
             >
               <SafeImage
                 src="/src/assets/images/hello_portrait_zoya_1794897956014.jpg"
                 alt="Neighbor host Zoya smiling outside her Bandra bakery corner"
                 fallbackTitle="Meet new neighbors"
-                className="absolute inset-0 w-full h-full object-cover object-top opacity-60 mix-blend-luminosity transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                className="absolute inset-0 w-full h-full object-cover object-top opacity-65 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#960F3E] via-[#D61F5E]/60 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111110] via-[#111110]/65 to-transparent" />
               <div className="relative z-10 max-w-sm">
                 <h3 className="font-display font-bold text-3xl sm:text-4xl tracking-[-0.03em] leading-[1.08] mb-2">
                   Meet new
                   <br />
                   neighbors
                 </h3>
-                <p className="text-xs sm:text-sm text-pink-100 mb-5">
+                <p className="text-xs sm:text-sm text-neutral-300 mb-5">
                   Neighborhood hosts make it natural to show up solo and leave with familiar faces
                   two blocks away.
                 </p>
@@ -489,7 +472,7 @@ export function VibeTribeShowcase({ onJumpToCategory }: VibeTribeShowcaseProps) 
                   href={GOOGLE_PLAY_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-[40px] px-5 py-2 text-xs font-bold text-[#111110] bg-white hover:bg-[#E3FF42] rounded-full transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 min-h-[40px] px-5 py-2 text-xs font-bold text-[#111110] bg-[#E3FF42] hover:bg-white rounded-full transition-colors whitespace-nowrap"
                 >
                   <span>Download HELLO</span>
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -503,7 +486,7 @@ export function VibeTribeShowcase({ onJumpToCategory }: VibeTribeShowcaseProps) 
               viewport={{ once: true, amount: 'some' }}
               whileHover={reducedMotion ? undefined : { y: -4 }}
               transition={{ type: 'spring', stiffness: 290, damping: 24, delay: 0.08 }}
-              className="group relative rounded-3xl overflow-hidden bg-[#F6F6F7] text-[#111110] border border-black/[0.06] min-h-[340px] flex flex-col justify-end p-6 sm:p-9"
+              className="group relative rounded-3xl overflow-hidden bg-[#F6F6F4] text-[#111110] border border-black/[0.06] min-h-[340px] flex flex-col justify-end p-6 sm:p-9"
             >
               <SafeImage
                 src="/src/assets/images/hello_craft_workshop_1794897952858.jpg"
@@ -518,15 +501,15 @@ export function VibeTribeShowcase({ onJumpToCategory }: VibeTribeShowcaseProps) 
                   <br />
                   local circles
                 </h3>
-                <p className="text-xs sm:text-sm text-[#5C5952] mb-5">
+                <p className="text-xs sm:text-sm text-[#5C5B56] mb-5">
                   Browse sample run clubs, chai tables, supper clubs, and craft jams across your
                   pin code.
                 </p>
                 <a
-                  href="#circles"
-                  className="inline-flex items-center justify-center min-h-[40px] px-5 py-2 text-xs font-semibold text-white bg-[#111110] hover:bg-[#E84A27] rounded-full transition-colors"
+                  href="#spotlights"
+                  className="inline-flex items-center justify-center min-h-[40px] px-5 py-2 text-xs font-semibold text-white bg-[#111110] hover:bg-[#E3FF42] hover:text-[#111110] rounded-full transition-colors"
                 >
-                  Browse Circles
+                  Read Stories
                 </a>
               </div>
             </motion.div>
