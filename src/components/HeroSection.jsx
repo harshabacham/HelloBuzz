@@ -9,14 +9,14 @@ export function HeroSection() {
   const reducedMotion = usePrefersReducedMotion();
 
   return (
-    <section className="relative bg-white text-[#111110] border-b border-black/[0.06] overflow-hidden min-h-[calc(100svh-64px)] sm:min-h-[calc(100svh-72px)] flex flex-col justify-between">
-      {/* Centered Hero Copy & Dual Pill CTAs */}
-      <div className="relative z-20 max-w-[780px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14 lg:pt-16 text-center">
+    <section className="relative w-full bg-white text-[#111110] border-b border-black/[0.06] overflow-hidden pt-6 sm:pt-8 lg:pt-9">
+      {/* Centered Two-Line Hero Copy & Dual Pill CTAs */}
+      <div className="relative z-20 max-w-[780px] mx-auto px-4 sm:px-6 text-center">
         <motion.h1
-          initial={reducedMotion ? undefined : { opacity: 0, y: 14 }}
+          initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display font-bold tracking-[-0.035em] leading-[1.08] text-[#111110] text-[clamp(2.25rem,5vw,3.9rem)]"
+          className="font-display font-bold tracking-[-0.035em] leading-[1.08] text-[#111110] text-[clamp(2rem,4.5vw,3.6rem)]"
         >
           Find Your Tribe,
           <br />
@@ -27,20 +27,20 @@ export function HeroSection() {
         </motion.h1>
 
         <motion.p
-          initial={reducedMotion ? undefined : { opacity: 0, y: 10 }}
+          initial={reducedMotion ? undefined : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.08, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-4 text-[15px] sm:text-[17px] leading-[1.55] text-[#52524E] max-w-[44ch] mx-auto"
+          className="mt-3 text-[14.5px] sm:text-[16.5px] leading-[1.5] text-[#4A4B44] max-w-[44ch] mx-auto"
         >
           Connect with neighbors around your corner for morning runs, chai tables, and real-world
           circles.
         </motion.p>
 
         <motion.div
-          initial={reducedMotion ? undefined : { opacity: 0, y: 10 }}
+          initial={reducedMotion ? undefined : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.14, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-6 flex flex-wrap items-center justify-center gap-3"
+          className="mt-5 flex flex-wrap items-center justify-center gap-3"
         >
           <a
             href={GOOGLE_PLAY_URL}
@@ -68,28 +68,22 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      {/* Full-Screen Ultra-HD Edge-to-Edge Illustrated Community Group */}
+      {/* Full-Width Uncropped Ultra-4K Hero Artwork */}
       <motion.div
-        initial={reducedMotion ? undefined : { opacity: 0, y: 20 }}
+        initial={reducedMotion ? undefined : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.18, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full -mt-4 sm:-mt-14 lg:-mt-24 xl:-mt-28 select-none"
+        transition={{ delay: 0.16, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 w-full -mt-2 sm:-mt-12 md:-mt-20 lg:-mt-28 select-none pointer-events-none"
       >
-        <div className="relative w-[136%] -left-[18%] sm:w-full sm:left-0 overflow-hidden bg-white">
-          <img
-            src="/src/assets/images/hero_neighbors_uhd_1796877412521.jpg"
-            alt="Smiling neighborhood friends waving and pointing together"
-            referrerPolicy="no-referrer"
-            loading="eager"
-            decoding="sync"
-            fetchPriority="high"
-            className="pointer-events-none block w-full h-auto object-cover object-bottom"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-white to-transparent"
-          />
-        </div>
+        <img
+          src="/src/assets/images/hero_tribe_4k_uhd_1796882959533.jpg"
+          alt="Smiling neighborhood friends waving hi together"
+          referrerPolicy="no-referrer"
+          loading="eager"
+          decoding="sync"
+          fetchPriority="high"
+          className="block w-full h-auto"
+        />
       </motion.div>
     </section>
   );

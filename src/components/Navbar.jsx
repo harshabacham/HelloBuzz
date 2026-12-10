@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, Menu, X } from 'lucide-react';
-import { ScrollProgressBar } from './ui/MotionPrimitives';
 import { HelloLogo } from './ui/HelloLogo';
 import { GOOGLE_PLAY_URL } from './ui/StoreBadges';
 
@@ -18,7 +17,7 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-black/[0.06] text-[#111110]">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md text-[#111110]">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-8">
         <Link
           to="/"
@@ -73,8 +72,6 @@ export function Navbar() {
           </button>
         </div>
       </div>
-
-      <ScrollProgressBar />
 
       <AnimatePresence>
         {mobileMenuOpen && (
