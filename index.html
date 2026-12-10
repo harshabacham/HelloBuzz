@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      window.addEventListener(
+        'error',
+        function (event) {
+          if (
+            event &&
+            typeof event.filename === 'string' &&
+            event.filename.indexOf('chrome-extension://') === 0
+          ) {
+            event.stopImmediatePropagation();
+            event.preventDefault();
+          }
+        },
+        true
+      );
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HELLO — Bringing the city back to life | hellobuzz.in</title>
+    <meta
+      name="description"
+      content="Discover real-world communities, local happenings, and raw energy right around your corner. Operated by HELLO Buzz Technologies Pvt. Ltd."
+    />
+    <meta property="og:title" content="HELLO — Bringing the city back to life" />
+    <meta
+      property="og:description"
+      content="Discover real-world communities, local happenings, and raw energy right around your corner."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#FAFAF9] text-[#111110] antialiased selection:bg-[#E84A27]/15 selection:text-[#111110]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

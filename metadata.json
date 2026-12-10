@@ -1,0 +1,6 @@
+{
+  "name": "HELLO — Bringing the city back to life",
+  "description": "Discover real-world communities, local happenings, and raw energy right around your corner. Operated by HELLO Buzz Technologies Pvt. Ltd.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
