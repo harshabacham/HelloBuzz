@@ -8,7 +8,6 @@ import { CommunityPage } from './pages/CommunityPage';
 import { HomePage } from './pages/HomePage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { PeoplePage } from './pages/PeoplePage';
-import { SafetyPage } from './pages/SafetyPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -31,7 +30,6 @@ function AnimatedRoutes() {
         <Route path="/community" element={<CommunityPage />} />
         <Route path="/people" element={<PeoplePage />} />
         <Route path="/how-it-works" element={<HowItWorksPage />} />
-        <Route path="/safety" element={<SafetyPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     );
@@ -51,7 +49,6 @@ function AnimatedRoutes() {
           <Route path="/community" element={<CommunityPage />} />
           <Route path="/people" element={<PeoplePage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
-          <Route path="/safety" element={<SafetyPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </motion.div>

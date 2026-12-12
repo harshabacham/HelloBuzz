@@ -10,7 +10,6 @@ const NAV_LINKS = [
   { label: 'Community', to: '/community' },
   { label: 'People', to: '/people' },
   { label: 'How It Works', to: '/how-it-works' },
-  { label: 'Safety', to: '/safety' },
 ];
 
 export function Navbar() {

@@ -12,9 +12,8 @@ const HELLO_FOOTER_COLUMNS = [
     ],
   },
   {
-    title: 'Trust & App',
+    title: 'App',
     links: [
-      { label: 'Safety', href: '/safety' },
       { label: 'Get on Google Play', href: GOOGLE_PLAY_URL },
       { label: 'Circle Formats', href: '/community' },
       { label: 'Neighborhood Hosts', href: '/people' },
