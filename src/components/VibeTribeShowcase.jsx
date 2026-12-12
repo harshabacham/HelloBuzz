@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { ArrowUpRight, BookOpen, Coffee, Compass, Palette } from 'lucide-react';
 import { HERO_MOMENTS } from '../data/helloData';
 import { SafeImage } from './SafeImage';
@@ -15,28 +15,114 @@ import { GOOGLE_PLAY_URL, StoreBadges } from './ui/StoreBadges';
 import { HelloLogo } from './ui/HelloLogo';
 
 const MOSAIC_TOP = [
-  { id: 'm1', name: 'Priya', image: '/src/assets/images/hello_portrait_priya_1794897954208.jpg' },
-  { id: 'm2', name: 'Diya', image: '/src/assets/images/hello_phone_portrait_one_1794848120077.jpg' },
-  { id: 'm3', name: 'Rohan', image: HERO_MOMENTS[1].image },
-  { id: 'm4', name: 'Farhan', image: '/src/assets/images/hello_portrait_farhan_1794897955005.jpg' },
-  { id: 'm5', name: 'Ananya', image: '/src/assets/images/hello_craft_workshop_1794897952858.jpg' },
-  { id: 'm6', name: 'Vikram', image: HERO_MOMENTS[2].image },
+  {
+    id: 'm1',
+    name: 'Priya D.',
+    circle: 'Silent Reading Circle',
+    area: 'Indiranagar · 0.9 km',
+    isPortrait: true,
+    image: '/src/assets/images/hello_portrait_priya_1794897954208.jpg',
+  },
+  {
+    id: 'm2',
+    name: 'Kavya S.',
+    circle: 'Deer Park Dawn Walk',
+    area: 'Hauz Khas · 1.2 km',
+    isPortrait: true,
+    image: '/src/assets/images/hello_phone_portrait_one_1794848120077.jpg',
+  },
+  {
+    id: 'm3',
+    name: 'Rohan K.',
+    circle: '100ft Road Dawn 5K',
+    area: 'Domlur · 0.8 km',
+    isPortrait: false,
+    image: HERO_MOMENTS[1].image,
+  },
+  {
+    id: 'm4',
+    name: 'Farhan S.',
+    circle: 'Sunday Irani Chai',
+    area: 'Jubilee Hills · 1.4 km',
+    isPortrait: true,
+    image: '/src/assets/images/hello_portrait_farhan_1794897955005.jpg',
+  },
+  {
+    id: 'm5',
+    name: 'Divya K.',
+    circle: 'Print & Zine Studio',
+    area: 'Road No. 45 · 1.6 km',
+    isPortrait: false,
+    image: '/src/assets/images/hello_craft_workshop_1794897952858.jpg',
+  },
+  {
+    id: 'm6',
+    name: 'Siddharth R.',
+    circle: 'Coastal Supper Table',
+    area: 'Bandra West · 1.1 km',
+    isPortrait: false,
+    image: HERO_MOMENTS[2].image,
+  },
 ];
 
 const MOSAIC_BOTTOM = [
-  { id: 'm7', name: 'Zoya', image: '/src/assets/images/hello_portrait_zoya_1794897956014.jpg' },
-  { id: 'm8', name: 'Kabir', image: '/src/assets/images/hello_phone_portrait_two_1794848120490.jpg' },
-  { id: 'm9', name: 'Naina', image: HERO_MOMENTS[3].image },
-  { id: 'm10', name: 'Siddharth', image: '/src/assets/images/hello_chai_table_1794897954247.jpg' },
-  { id: 'm11', name: 'Meera', image: HERO_MOMENTS[0].image },
-  { id: 'm12', name: 'Arjun', image: '/src/assets/images/hello_sky_circle_1794848119893.jpg' },
+  {
+    id: 'm7',
+    name: 'Zoya M.',
+    circle: 'Carter Rd Sketchwalk',
+    area: 'Pali Hill · 0.6 km',
+    isPortrait: true,
+    image: '/src/assets/images/hello_portrait_zoya_1794897956014.jpg',
+  },
+  {
+    id: 'm8',
+    name: 'Kabir M.',
+    circle: '35mm Film Photowalk',
+    area: 'Green Park · 1.4 km',
+    isPortrait: true,
+    image: '/src/assets/images/hello_phone_portrait_two_1794848120490.jpg',
+  },
+  {
+    id: 'm9',
+    name: 'Meera N.',
+    circle: 'Paperback Swap',
+    area: 'Defence Colony · 1.3 km',
+    isPortrait: false,
+    image: HERO_MOMENTS[3].image,
+  },
+  {
+    id: 'm10',
+    name: 'Irani Chai Table',
+    circle: 'Morning Chai Circle',
+    area: 'Film Nagar · 2.1 km',
+    isPortrait: false,
+    image: '/src/assets/images/hello_chai_table_1794897954247.jpg',
+  },
+  {
+    id: 'm11',
+    name: 'Courtyard Sketch',
+    circle: 'Espresso & Sketchbooks',
+    area: '12th Main · 0.7 km',
+    isPortrait: false,
+    image: HERO_MOMENTS[0].image,
+  },
+  {
+    id: 'm12',
+    name: 'Ananya V.',
+    circle: 'Weekend Park Walk',
+    area: 'Hauz Khas · 0.9 km',
+    isPortrait: false,
+    image: '/src/assets/images/hello_sky_circle_1794848119893.jpg',
+  },
 ];
 
+const ALL_RIBBON_NEIGHBORS = [...MOSAIC_TOP, ...MOSAIC_BOTTOM];
+
 const IDENTITY_LINES = [
-  'Verified Hosts',
-  'Neighborhood Identity',
-  'Public Venue Standards',
-  '48-Hour Live Cadence',
+  '1–5 km Radius Circles',
+  'Verified Local Hosts',
+  'Public Cafes & Parks',
+  '12–24 Seat Table Caps',
 ];
 
 const CATEGORY_QUICK_ICONS = [
@@ -46,9 +132,40 @@ const CATEGORY_QUICK_ICONS = [
   { category: 'Craft', label: 'Craft', Icon: Palette },
 ];
 
+function RibbonCard({ item, idx, onHoverNeighbor }) {
+  const tiltDeg = idx % 2 === 0 ? '-rotate-[1.5deg]' : 'rotate-[1.5deg]';
+
+  return (
+    <button
+      type="button"
+      onMouseEnter={() => onHoverNeighbor(item)}
+      onFocus={() => onHoverNeighbor(item)}
+      className={`group/card relative w-36 h-44 sm:w-44 sm:h-52 lg:w-48 lg:h-56 shrink-0 rounded-2xl overflow-hidden border border-[#111110]/10 bg-[#F6F9E6] shadow-xs transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:rotate-0 hover:scale-[1.06] hover:-translate-y-1.5 hover:z-20 hover:border-[#E3FF42] hover:ring-2 hover:ring-[#E3FF42] group-hover/ribbon:opacity-65 hover:!opacity-100 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111110] ${tiltDeg}`}
+    >
+      <SafeImage
+        src={item.image}
+        alt={`${item.name} — ${item.circle} (${item.area})`}
+        fallbackTitle={item.name}
+        className={`w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:scale-[1.05] ${
+          item.isPortrait ? 'object-top' : 'object-center'
+        }`}
+      />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#111110]/85 via-[#111110]/25 to-transparent opacity-85 transition-opacity duration-200 group-hover/card:opacity-100" />
+      <div className="absolute inset-x-0 bottom-0 p-3 text-white">
+        <p className="font-display text-xs sm:text-sm font-bold leading-tight truncate">
+          {item.name}
+        </p>
+        <p className="font-mono text-[10px] text-[#E3FF42] mt-0.5 truncate">{item.circle}</p>
+      </div>
+    </button>
+  );
+}
+
 export function VibeTribeShowcase() {
   const [bentoHovered, setBentoHovered] = useState(false);
   const [activeIdentityIdx, setActiveIdentityIdx] = useState(1);
+  const [featuredNeighbor, setFeaturedNeighbor] = useState(MOSAIC_TOP[0]);
+  const [userHoveringRibbon, setUserHoveringRibbon] = useState(false);
   const mosaicRef = useRef(null);
   const reducedMotion = usePrefersReducedMotion();
 
@@ -56,8 +173,8 @@ export function VibeTribeShowcase() {
     target: mosaicRef,
     offset: ['start end', 'end start'],
   });
-  const topRowX = useTransform(scrollYProgress, [0, 1], [-28, 28]);
-  const bottomRowX = useTransform(scrollYProgress, [0, 1], [28, -28]);
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.4 });
+  const bottomRowX = useTransform(smoothProgress, [0, 1], [32, -32]);
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -67,80 +184,133 @@ export function VibeTribeShowcase() {
     return () => window.clearInterval(timer);
   }, [reducedMotion]);
 
+  useEffect(() => {
+    if (reducedMotion || userHoveringRibbon) return;
+    const spotlightTimer = window.setInterval(() => {
+      setFeaturedNeighbor((prev) => {
+        const currentIdx = ALL_RIBBON_NEIGHBORS.findIndex((item) => item.id === prev.id);
+        return ALL_RIBBON_NEIGHBORS[(currentIdx + 1) % ALL_RIBBON_NEIGHBORS.length];
+      });
+    }, 3200);
+    return () => window.clearInterval(spotlightTimer);
+  }, [reducedMotion, userHoveringRibbon]);
+
   return (
     <section aria-label="Neighborhood Showcase" className="bg-white text-[#111110]">
-      {/* 1. Scroll-Driven Opposing Mosaic Rows */}
-      <div ref={mosaicRef} className="py-16 sm:py-22 border-b border-black/[0.06] overflow-hidden">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
-          <motion.div
-            style={reducedMotion ? undefined : { x: topRowX }}
-            className="grid grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-4 mb-10 sm:mb-12"
-          >
-            {MOSAIC_TOP.map((item, idx) => (
-              <motion.div
-                key={item.id}
-                initial={reducedMotion ? undefined : { opacity: 0, scale: 0.88 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, amount: 'some' }}
-                whileHover={reducedMotion ? undefined : { y: -6, scale: 1.04 }}
-                transition={{
-                  opacity: { duration: 0.35, delay: idx * 0.04 },
-                  scale: { type: 'spring', stiffness: 300, damping: 22, delay: idx * 0.04 },
-                }}
-                className={`aspect-square rounded-2xl overflow-hidden border border-[#111110]/10 hover:border-[#E3FF42] bg-[#F6F9E6] shadow-xs transition-colors ${
-                  idx % 2 === 1 ? 'sm:translate-y-3' : ''
-                }`}
-              >
-                <SafeImage
-                  src={item.image}
-                  alt={`${item.name} in HELLO neighborhood circle`}
-                  fallbackTitle={item.name}
-                  className="w-full h-full object-cover"
-                />
-              </motion.div>
-            ))}
-          </motion.div>
+      {/* 1. 21st.dev-Inspired Opposing Infinite Neighbor Ribbons + Live Center Hub */}
+      <div
+        ref={mosaicRef}
+        className="relative py-16 sm:py-22 border-b border-black/[0.06] overflow-hidden"
+      >
+        <div className="max-w-[1440px] mx-auto px-0 sm:px-4">
+          {/* Center Editorial Hub with Avatar Stack, Live Sync Status & Marker Underline */}
+          <div className="relative max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-10 text-center">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(closest-side,rgba(227,255,66,0.22),transparent)]"
+            />
 
-          <SectionHeaderReveal className="max-w-xl mx-auto text-center py-4 sm:py-6">
-            <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.08] text-[#111110] text-[clamp(2.1rem,4.6vw,3.5rem)] mb-3">
-              You will find yourself
-              <br />
-              among neighbors
-            </h2>
-            <p className="text-sm sm:text-base text-[#4A4B44] max-w-[40ch] mx-auto mb-6">
-              Dive into living neighborhood circles where familiar faces and weekend plans meet
-              effortlessly.
-            </p>
-            <StoreBadges showIosNote />
-          </SectionHeaderReveal>
+            <SectionHeaderReveal>
+              {/* Avatar Stack + Reactive Active Neighbor Indicator */}
+              <div className="inline-flex flex-wrap items-center justify-center gap-3 mb-5">
+                <div className="flex items-center -space-x-2" aria-hidden="true">
+                  {MOSAIC_TOP.slice(0, 4).map((avatarItem) => (
+                    <span
+                      key={avatarItem.id}
+                      className={`w-8 h-8 rounded-full overflow-hidden border-2 transition-transform duration-200 ${
+                        featuredNeighbor.id === avatarItem.id
+                          ? 'border-[#E3FF42] scale-110 z-10'
+                          : 'border-white'
+                      }`}
+                    >
+                      <SafeImage
+                        src={avatarItem.image}
+                        alt=""
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </span>
+                  ))}
+                </div>
 
+                <div className="text-left min-w-[205px]">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={featuredNeighbor.id}
+                      initial={reducedMotion ? undefined : { opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reducedMotion ? undefined : { opacity: 0, y: -4 }}
+                      transition={{ duration: 0.2 }}
+                      className="flex items-center gap-1.5 text-xs text-[#4A4B44]"
+                    >
+                      <span
+                        className="w-2 h-2 rounded-full bg-[#E3FF42] border border-[#111110]/30 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span className="font-semibold text-[#111110]">{featuredNeighbor.name}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="truncate">{featuredNeighbor.area}</span>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </div>
+
+              <h2 className="font-display font-bold tracking-[-0.035em] leading-[1.06] text-[#111110] text-[clamp(2.15rem,4.6vw,3.6rem)] mb-4">
+                You will find yourself
+                <br />
+                among{' '}
+                <span className="relative inline-block">
+                  <span className="relative z-10">real neighbors</span>
+                  <motion.span
+                    aria-hidden="true"
+                    initial={reducedMotion ? undefined : { scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{ duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    className="origin-left absolute inset-x-0 bottom-1 sm:bottom-1.5 h-3 sm:h-4 bg-[#E3FF42] -z-0 rounded-sm"
+                  />
+                </span>
+              </h2>
+
+              <p className="text-sm sm:text-base leading-[1.6] text-[#4A4B44] max-w-[46ch] mx-auto mb-6">
+                elloh replaces dead group chats and noisy feeds with small, verified tables right in
+                your pin code—so showing up solo feels natural again.
+              </p>
+
+              <StoreBadges showIosNote />
+
+              <p className="mt-5 font-mono text-[11px] sm:text-xs text-[#4A4B44]">
+                1–5 km radius · 12–24 seats per table · verified local hosts
+              </p>
+            </SectionHeaderReveal>
+          </div>
+
+          {/* Bottom Continuous Rightward Ribbon with Radial Edge Alpha Fade */}
           <motion.div
             style={reducedMotion ? undefined : { x: bottomRowX }}
-            className="grid grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-4 mt-10 sm:mt-12"
+            onMouseEnter={() => setUserHoveringRibbon(true)}
+            onMouseLeave={() => setUserHoveringRibbon(false)}
+            className="w-full overflow-hidden py-3 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
           >
-            {MOSAIC_BOTTOM.map((item, idx) => (
-              <motion.div
-                key={item.id}
-                initial={reducedMotion ? undefined : { opacity: 0, scale: 0.88 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, amount: 'some' }}
-                whileHover={reducedMotion ? undefined : { y: -6, scale: 1.04 }}
-                transition={{
-                  opacity: { duration: 0.35, delay: idx * 0.04 },
-                  scale: { type: 'spring', stiffness: 300, damping: 22, delay: idx * 0.04 },
-                }}
-                className={`aspect-square rounded-2xl overflow-hidden border border-[#111110]/10 hover:border-[#E3FF42] bg-[#F6F9E6] shadow-xs transition-colors ${
-                  idx % 2 === 0 ? 'sm:-translate-y-2' : ''
-                }`}
-              >
-                <SafeImage
-                  src={item.image}
-                  alt={`${item.name} in HELLO neighborhood circle`}
-                  fallbackTitle={item.name}
-                  className="w-full h-full object-cover"
-                />
-              </motion.div>
-            ))}
+            <div className="group/ribbon animate-hello-marquee-reverse hover:[animation-play-state:paused] gap-4 sm:gap-5 px-2">
+              {(reducedMotion ? [0] : [0, 1]).map((dup) => (
+                <div
+                  key={dup}
+                  aria-hidden={dup === 1}
+                  className={`flex items-center gap-4 sm:gap-5 ${
+                    reducedMotion ? 'flex-wrap justify-center w-full' : 'shrink-0'
+                  }`}
+                >
+                  {MOSAIC_BOTTOM.map((item, idx) => (
+                    <RibbonCard
+                      key={`${item.id}-${dup}`}
+                      item={item}
+                      idx={idx + 1}
+                      onHoverNeighbor={setFeaturedNeighbor}
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </div>
@@ -154,12 +324,12 @@ export function VibeTribeShowcase() {
                 className="w-2.5 h-2.5 rounded-sm bg-[#E3FF42] border border-[#111110]/25"
                 aria-hidden="true"
               />
-              <span>YOUR STORYTELLING</span>
+              <span>THE ELLOH IDEA</span>
             </p>
             <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.06] text-[#111110] text-[clamp(2.2rem,4.5vw,3.6rem)]">
-              Every corner{' '}
+              How elloh brings{' '}
               <span className="inline-block bg-[#E3FF42] text-[#111110] px-2.5 py-0.5 rounded-xl">
-                tells a story
+                streets together
               </span>
             </h2>
           </SectionHeaderReveal>
@@ -175,10 +345,10 @@ export function VibeTribeShowcase() {
                 <SpotlightSurface className="bg-white rounded-3xl p-6 sm:p-8 border border-black/[0.06] flex flex-col justify-between min-h-[340px] h-full">
                   <div className="flex items-center justify-between gap-2 mb-6">
                     <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#4A4B44]">
-                      Local Moments
+                      01 · Walking-Distance Radius
                     </span>
                     <span className="px-3 py-1 rounded-full bg-[#E3FF42] text-[#111110] font-mono text-[11px] font-bold">
-                      @12th_main
+                      1–5 km only
                     </span>
                   </div>
 
@@ -250,17 +420,17 @@ export function VibeTribeShowcase() {
 
                   <div className="mt-4">
                     <h3 className="font-display text-xl font-bold text-[#111110]">
-                      Connect, Meet, Belong
+                      Plans Right Around Your Corner
                     </h3>
                     <p className="text-xs sm:text-sm text-[#4A4B44] mt-1 mb-3">
-                      Offering neighbors a real table around their block without group-chat
-                      friction.
+                      Set your pin code once. elloh filters out city-wide clutter so you only see
+                      real tables within walking or cycling distance.
                     </p>
                     <Link
                       to="/community"
                       className="inline-flex items-center gap-1 text-xs font-semibold text-[#111110] underline decoration-[#E3FF42] decoration-2 underline-offset-4 hover:decoration-[#111110]"
                     >
-                      <span>Meet Indiranagar neighbors</span>
+                      <span>Explore city circles</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </Link>
                   </div>
@@ -273,17 +443,30 @@ export function VibeTribeShowcase() {
               <div className="bg-[#E3FF42] text-[#111110] rounded-3xl p-6 sm:p-8 flex flex-col justify-between min-h-[340px] h-full border border-black/[0.08] relative overflow-hidden">
                 <div className="relative flex justify-center items-center py-6">
                   {!reducedMotion && (
-                    <motion.div
-                      aria-hidden="true"
-                      animate={{ scale: [1, 1.24, 1], opacity: [0.35, 0.08, 0.35] }}
-                      transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-                      className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full border-2 border-[#111110]/25"
-                    />
+                    <>
+                      <motion.div
+                        aria-hidden="true"
+                        animate={{ scale: [1, 1.32, 1], opacity: [0.38, 0.05, 0.38] }}
+                        transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+                        className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full border-2 border-[#111110]/25"
+                      />
+                      <motion.div
+                        aria-hidden="true"
+                        animate={{ scale: [1.05, 1.48, 1.05], opacity: [0.22, 0.02, 0.22] }}
+                        transition={{ duration: 3.2, delay: 0.8, repeat: Infinity, ease: 'easeInOut' }}
+                        className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full border border-[#111110]/20"
+                      />
+                    </>
                   )}
                   <motion.div
-                    whileHover={{ scale: 1.08, rotate: 6 }}
-                    transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                    className="relative z-10 w-38 h-38 sm:w-44 sm:h-44 rounded-full bg-white text-[#111110] flex items-center justify-center shadow-xl border-8 border-[#111110]/10 cursor-default p-4"
+                    animate={reducedMotion ? undefined : { y: [0, -5, 0] }}
+                    transition={
+                      reducedMotion
+                        ? undefined
+                        : { duration: 4.2, repeat: Infinity, ease: 'easeInOut' }
+                    }
+                    whileHover={reducedMotion ? undefined : { scale: 1.08, rotate: 6 }}
+                    className="relative z-10 flex items-center justify-center cursor-default p-2"
                   >
                     <HelloLogo size="lg" />
                   </motion.div>
@@ -291,17 +474,17 @@ export function VibeTribeShowcase() {
 
                 <div>
                   <h3 className="font-display font-bold tracking-[-0.03em] text-2xl sm:text-3xl text-[#111110]">
-                    Where Streets Come Alive
+                    Small Tables, Zero Awkwardness
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#3A3A36] mt-1 mb-4 max-w-[42ch]">
-                    Small-table caps (12–24 seats) keep conversations warm so solo visitors always
-                    feel welcomed.
+                  <p className="text-xs sm:text-sm text-[#3A3A36] mt-1 mb-4 max-w-[44ch]">
+                    Every gathering is capped at 12–24 seats and led by a verified local host—so
+                    showing up solo always feels warm and natural.
                   </p>
                   <Link
                     to="/how-it-works"
                     className="inline-flex items-center gap-1 text-xs font-bold text-[#111110] hover:underline underline-offset-4"
                   >
-                    <span>See how HELLO works</span>
+                    <span>See how elloh works</span>
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </Link>
                 </div>
@@ -321,10 +504,11 @@ export function VibeTribeShowcase() {
                 </div>
                 <div className="p-6 sm:p-8">
                   <h3 className="font-display text-xl font-bold text-[#111110]">
-                    Turn Weekends Into Rituals
+                    Show Up Offline, Build Real Rituals
                   </h3>
                   <p className="text-xs sm:text-sm text-[#4A4B44] mt-1 mb-3">
-                    From 6:30 AM run clubs to Sunday paperback swaps right down your lane.
+                    From 6:30 AM run clubs to Sunday book swaps and Irani chai tables—turn neighbors
+                    two blocks away into familiar friends.
                   </p>
                   <Link
                     to="/people"
@@ -376,7 +560,7 @@ export function VibeTribeShowcase() {
                   rel="noopener noreferrer"
                   className="self-start inline-flex items-center gap-1.5 min-h-[40px] px-5 py-2 text-xs font-bold text-[#111110] bg-[#E3FF42] hover:bg-white rounded-full transition-colors whitespace-nowrap"
                 >
-                  <span>Get HELLO on Android</span>
+                  <span>Get elloh on Android</span>
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </div>
@@ -399,7 +583,7 @@ export function VibeTribeShowcase() {
                       aria-hidden={dup === 1}
                     >
                       <span className="font-display text-2xl sm:text-4xl font-semibold tracking-tight whitespace-nowrap">
-                        Inspired by neighbors
+                        No endless group chats
                       </span>
                       <span className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-black/15 shrink-0">
                         <SafeImage
@@ -409,7 +593,7 @@ export function VibeTribeShowcase() {
                         />
                       </span>
                       <span className="font-display text-2xl sm:text-4xl font-semibold tracking-tight whitespace-nowrap">
-                        Real tables around your corner
+                        Real tables within 1–5 km
                       </span>
                       <span className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-black/15 shrink-0">
                         <SafeImage
@@ -419,7 +603,7 @@ export function VibeTribeShowcase() {
                         />
                       </span>
                       <span className="font-display text-2xl sm:text-4xl font-semibold tracking-tight whitespace-nowrap">
-                        Built for offline energy
+                        Built for offline presence
                       </span>
                     </div>
                   ))}
@@ -469,8 +653,8 @@ export function VibeTribeShowcase() {
                   neighbors
                 </h3>
                 <p className="text-xs sm:text-sm text-neutral-300 mb-5">
-                  Neighborhood hosts make it natural to show up solo and leave with familiar faces
-                  two blocks away.
+                  Verified neighborhood hosts make it natural to show up solo at a corner cafe or
+                  park and leave with real friends nearby.
                 </p>
                 <a
                   href={GOOGLE_PLAY_URL}
@@ -478,7 +662,7 @@ export function VibeTribeShowcase() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 min-h-[40px] px-5 py-2 text-xs font-bold text-[#111110] bg-[#E3FF42] hover:bg-white rounded-full transition-colors whitespace-nowrap"
                 >
-                  <span>Download HELLO</span>
+                  <span>Download elloh</span>
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </div>

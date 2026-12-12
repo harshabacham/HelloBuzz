@@ -264,7 +264,7 @@ export const HOW_IT_WORKS_STEPS = [
     step: '01',
     title: 'Pick your corner',
     description:
-      'Set your walking or cycling radius once. HELLO hides cross-town noise so you only see plans happening within 1–5 km of your street.',
+      'Set your walking or cycling radius once. elloh hides cross-town noise so you only see plans happening within 1–5 km of your street.',
     appHint: 'Radius locked to your pin code · zero city-wide clutter',
   },
   {
@@ -292,7 +292,7 @@ export const ORGANIZER_STORIES = [
     statValue: '5 → 18',
     statUnit: 'weekly neighbors in 90 days',
     quote:
-      'Before HELLO, organizing a Sunday book hour meant chasing three dead messaging groups. Now people two lanes over claim one of twelve chairs and show up on time.',
+      'Before elloh, organizing a Sunday book hour meant chasing three dead messaging groups. Now people two lanes over claim one of twelve chairs and show up on time.',
     image: '/src/assets/images/hello_reading_circle_color_1794898770103.jpg',
     imageAlt:
       'Neighbors reading paperbacks together under frangipani trees in an outdoor courtyard cafe',
@@ -317,7 +317,7 @@ export const ORGANIZER_STORIES = [
     statValue: '320+',
     statUnit: 'morning check-ins logged',
     quote:
-      'I moved to South Delhi knowing nobody on my street. Hosting a 6:45 AM walk on HELLO gave me a Saturday ritual and friends who live ten minutes away.',
+      'I moved to South Delhi knowing nobody on my street. Hosting a 6:45 AM walk on elloh gave me a Saturday ritual and friends who live ten minutes away.',
     image: '/src/assets/images/hello_bengaluru_run_club_1794898749478.jpg',
     imageAlt: 'Neighborhood runners smiling over filter coffee together at sunrise',
   },

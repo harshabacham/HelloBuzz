@@ -61,7 +61,7 @@ export function SafetyAndAccountSection() {
                   <strong className="font-semibold">
                     Profile → Settings → Account → Deactivate account
                   </strong>{' '}
-                  in the HELLO app. A 30-day recovery window applies before permanent deletion.
+                  in the elloh app. A 30-day recovery window applies before permanent deletion.
                 </p>
               </div>
             </div>
@@ -102,7 +102,7 @@ export function SafetyAndAccountSection() {
               </div>
               <div className="pl-10 space-y-2 text-sm sm:text-base text-[#4A4B44]">
                 <p>
-                  HELLO is built for adult community gatherings in verifiable public spaces and
+                  elloh is built for adult community gatherings in verifiable public spaces and
                   enforces zero-tolerance Child Sexual Abuse and Exploitation (CSAE) prevention
                   standards.
                 </p>

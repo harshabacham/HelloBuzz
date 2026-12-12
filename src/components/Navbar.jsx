@@ -21,7 +21,7 @@ export function Navbar() {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-8">
         <Link
           to="/"
-          aria-label="HELLO home"
+          aria-label="elloh home"
           className="inline-flex items-center shrink-0 transition-transform duration-150 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111110] rounded-sm"
         >
           <HelloLogo size="md" />
@@ -37,28 +37,43 @@ export function Navbar() {
               to={link.to}
               end={link.to === '/'}
               className={({ isActive }) =>
-                `underline-offset-6 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111110] rounded-sm ${
+                `relative py-1 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111110] rounded-sm ${
                   isActive
-                    ? 'text-[#111110] font-bold underline decoration-[#E3FF42] decoration-[3px]'
-                    : 'hover:text-[#111110] hover:underline decoration-[#E3FF42] decoration-2'
+                    ? 'text-[#111110] font-bold'
+                    : 'hover:text-[#111110]'
                 }`
               }
             >
-              {link.label}
+              {({ isActive }) => (
+                <>
+                  <span>{link.label}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-underline"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -bottom-0.5 h-[3px] rounded-full bg-[#E3FF42]"
+                    />
+                  )}
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
-          <a
+          <motion.a
+            whileHover={{ scale: 1.04, y: -1 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 24 }}
             href={GOOGLE_PLAY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 py-2 text-[13px] font-bold text-[#111110] bg-[#E3FF42] hover:bg-[#111110] hover:text-[#E3FF42] border border-[#111110]/15 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111110]"
+            className="hidden sm:inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 py-2 text-[13px] font-semibold text-white bg-[#111110] hover:bg-[#E3FF42] hover:text-[#111110] border border-[#111110] rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111110]"
           >
             <span>Get the App</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
+          </motion.a>
 
           <button
             type="button"

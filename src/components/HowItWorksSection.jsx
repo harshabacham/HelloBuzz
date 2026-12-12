@@ -19,10 +19,10 @@ export function HowItWorksSection() {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
         <SectionHeaderReveal className="max-w-2xl mb-10 sm:mb-14">
           <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#111110] mb-2">
-            How HELLO works
+            How elloh works
           </p>
           <h2 className="font-display font-bold tracking-[-0.02em] leading-[1.06] text-[#111110] text-[clamp(2rem,4vw,3.3rem)]">
-            Off the screen in under three minutes.
+            Off the screen and at a neighbor’s table in three steps.
           </h2>
         </SectionHeaderReveal>
 
@@ -34,6 +34,7 @@ export function HowItWorksSection() {
                 key={item.step}
                 initial={reducedMotion ? undefined : { opacity: 0, x: -20, scale: 0.98 }}
                 whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                whileHover={reducedMotion ? undefined : { x: 6, y: -2 }}
                 viewport={{ once: true, amount: 'some' }}
                 transition={{
                   type: 'spring',
@@ -41,7 +42,7 @@ export function HowItWorksSection() {
                   damping: 24,
                   delay: idx * 0.08,
                 }}
-                className="p-5 sm:p-6 rounded-2xl border border-[#111110]/12 bg-white shadow-sm"
+                className="p-5 sm:p-6 rounded-2xl border border-[#111110]/12 bg-white shadow-sm hover:shadow-md transition-shadow"
               >
                 <div className="flex items-center gap-3.5 mb-2">
                   <span className="w-8 h-8 rounded-full font-mono text-xs font-bold flex items-center justify-center shrink-0 tabular-nums bg-[#111110] text-[#E3FF42]">
@@ -63,13 +64,22 @@ export function HowItWorksSection() {
             ))}
           </div>
 
-          {/* Right 6 columns: Static app screen mockup preview */}
+          {/* Right 6 columns: Interactive floating app screen preview */}
           <MotionCardEntrance
             direction="right"
             delay={0.12}
             className="lg:col-span-6 flex justify-center lg:justify-end"
           >
-            <div className="w-full max-w-[420px] bg-[#111110] text-white rounded-[32px] p-5 border-4 border-white shadow-xl select-none">
+            <motion.div
+              animate={reducedMotion ? undefined : { y: [0, -6, 0] }}
+              transition={
+                reducedMotion
+                  ? undefined
+                  : { duration: 4.8, repeat: Infinity, ease: 'easeInOut' }
+              }
+              whileHover={reducedMotion ? undefined : { y: -8, rotate: -1, scale: 1.015 }}
+              className="w-full max-w-[420px] bg-[#111110] text-white rounded-[32px] p-5 border-4 border-white shadow-xl select-none"
+            >
               <div className="flex items-center justify-between px-2 pb-4 border-b border-white/10">
                 <HelloLogo variant="onDark" size="sm" />
                 <span className="font-mono text-xs text-neutral-400">
@@ -106,7 +116,7 @@ export function HowItWorksSection() {
                   One-tap seat claim inside the app
                 </div>
               </div>
-            </div>
+            </motion.div>
           </MotionCardEntrance>
         </div>
       </div>

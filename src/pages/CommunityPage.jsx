@@ -20,9 +20,9 @@ export function CommunityPage() {
                 four launch cities.
               </span>
             </h1>
-            <p className="mt-4 text-base sm:text-lg leading-[1.6] text-neutral-300 max-w-[52ch]">
-              Preview how neighbors gather around morning run clubs, Sunday chai tables, film walks,
-              and local supper rooms on the HELLO mobile app.
+            <p className="mt-4 text-base sm:text-lg leading-[1.6] text-neutral-300 max-w-[54ch]">
+              Preview how neighbors use the elloh mobile app to turn their pin code into morning run
+              clubs, Sunday chai tables, film walks, and small supper rooms within walking distance.
             </p>
           </SectionHeaderReveal>
 

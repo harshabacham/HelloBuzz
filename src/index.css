@@ -85,10 +85,26 @@
   }
 }
 
+@keyframes hello-marquee-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .animate-hello-marquee {
   display: flex;
   width: max-content;
   animation: hello-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-hello-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: hello-marquee-reverse 46s linear infinite;
   will-change: transform;
 }
 
@@ -104,7 +120,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-hello-marquee {
+  .animate-hello-marquee,
+  .animate-hello-marquee-reverse,
+  .animate-hello-marquee-fast {
     animation: none !important;
     width: 100%;
     flex-wrap: wrap;

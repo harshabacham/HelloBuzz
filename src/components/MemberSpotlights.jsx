@@ -25,7 +25,7 @@ const SPOTLIGHT_MEMBERS = [
     circle: 'Carter Rd Sketchwalk',
     tenure: '9 weekend walks',
     quote:
-      'Showing up solo used to feel intimidating. Because HELLO caps every walk at sixteen neighbors, you actually learn everyone’s name in the first ten minutes.',
+      'Showing up solo used to feel intimidating. Because elloh caps every walk at sixteen neighbors, you actually learn everyone’s name in the first ten minutes.',
     avatar: '/src/assets/images/hello_phone_portrait_two_1794848120490.jpg',
   },
   {
@@ -58,7 +58,7 @@ const SPOTLIGHT_MEMBERS = [
     circle: 'Deer Park Dawn Walk',
     tenure: '18 morning check-ins',
     quote:
-      'HELLO treats a city like a series of real walkable villages instead of a giant feed. Every meetup starts within fifteen minutes of my front door.',
+      'elloh treats a city like a series of real walkable villages instead of a giant feed. Every meetup starts within fifteen minutes of my front door.',
     avatar: '/src/assets/images/hello_phone_portrait_one_1794848120077.jpg',
   },
   {
@@ -80,7 +80,7 @@ function SpotlightCard({ member }) {
   return (
     <SpotlightSurface
       spotlightColor="rgba(227, 255, 66, 0.16)"
-      className="w-[300px] sm:w-[350px] shrink-0 bg-[#1B1B19] border border-white/10 rounded-2xl p-5 sm:p-6"
+      className="w-[300px] sm:w-[350px] shrink-0 bg-[#1B1B19] border border-white/10 rounded-2xl p-5 sm:p-6 transition-transform duration-200 hover:-translate-y-1.5"
     >
       <div className="h-full flex flex-col justify-between">
         <div>

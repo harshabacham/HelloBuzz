@@ -19,7 +19,7 @@ export function StoreBadges({
         href={GOOGLE_PLAY_URL}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Get HELLO on Google Play"
+        aria-label="Get elloh on Google Play"
         className={`inline-flex items-center gap-3 min-h-[48px] px-4 py-2 text-white rounded-xl shadow-sm transition-all duration-150 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3FF42] ${buttonStyle}`}
       >
         <svg
